@@ -1,0 +1,4 @@
+{
+  "payload": "{\"v\":1,\"product\":\"EAD\",\"version\":\"1.0.0\",\"date\":\"2026-12-12\",\"url\":\"https://github.com/ead-elec2030-sudo/ead/releases/download/v1.0.0/EAD-Setup.exe\",\"sha256\":\"236d94f43e44070de45dbfb18c7a667cc2663ea9dc890d65f8b8a2e4491534bb\",\"size\":75243134,\"notes\":[\"First release\"],\"history\":[]}",
+  "sig": "l-dwJ93e8NatVboUBq51x9RROB75gBKFcm3RNKHHHqF3TKgFrFzRKvHLsnii6DmKnPVC4aLGDfm-aOehxEuRCQ"
+}
