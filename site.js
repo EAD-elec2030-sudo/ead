@@ -18,3 +18,17 @@
   $('news').classList.add('on');
  }).catch(function(){});
 })();
+/* number of downloads of EAD-Setup.exe, all versions, counted by GitHub. Hidden when GitHub does not answer. */
+(function(){
+ fetch('https://api.github.com/repos/EAD-elec2030-sudo/ead/releases?per_page=100').then(function(r){return r.ok?r.json():Promise.reject()}).then(function(L){
+  var n=0; L.forEach(function(r){(r.assets||[]).forEach(function(a){if(a.name==='EAD-Setup.exe')n+=a.download_count})});
+  if(!n) return; document.getElementById('dln').textContent=n.toLocaleString('en-US'); document.getElementById('dlc').classList.add('on');
+ }).catch(function(){});
+})();
+/* the tutorial: six parts, each one starts when the one before it ends */
+(function(){
+ var v=document.getElementById('tv'),B=[].slice.call(document.querySelectorAll('#tl button')); if(!v) return;
+ function go(i){B.forEach(function(b,k){b.classList.toggle('on',k===i)}); v.src=B[i].getAttribute('data-v'); v.play().catch(function(){})}
+ B.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
+ v.addEventListener('ended',function(){for(var i=0;i<B.length-1;i++)if(B[i].classList.contains('on')){go(i+1);return}});
+})();
