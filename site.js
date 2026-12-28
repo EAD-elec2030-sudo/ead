@@ -25,11 +25,11 @@
   if(!n) return; document.getElementById('dln').textContent=n.toLocaleString('en-US'); document.getElementById('dlc').classList.add('on');
  }).catch(function(){});
 })();
-/* the two videos: each part starts when the one before it ends; one video stops the other */
-[['hv','hl'],['tv','tl']].forEach(function(q){
+/* the three videos: each part starts when the one before it ends; one video stops the other */
+[['dv','dl'],['hv','hl'],['tv','tl']].forEach(function(q){
  var v=document.getElementById(q[0]),B=[].slice.call(document.querySelectorAll('#'+q[1]+' button')); if(!v) return;
  function go(i){B.forEach(function(b,k){b.classList.toggle('on',k===i)}); v.src=B[i].getAttribute('data-v'); v.play().catch(function(){})}
  B.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
- v.addEventListener('play',function(){['hv','tv'].forEach(function(k){var w=document.getElementById(k);if(w&&w!==v)w.pause()})});
+ v.addEventListener('play',function(){['dv','hv','tv'].forEach(function(k){var w=document.getElementById(k);if(w&&w!==v)w.pause()})});
  v.addEventListener('ended',function(){for(var i=0;i<B.length-1;i++)if(B[i].classList.contains('on')){go(i+1);return}});
 });
