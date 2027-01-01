@@ -25,7 +25,7 @@
   if(!n) return; document.getElementById('dln').textContent=n.toLocaleString('en-US'); document.getElementById('dlc').classList.add('on');
  }).catch(function(){});
 })();
-/* the six videos: each part starts when the one before it ends; one video stops the other */
+/* the eight videos: each part starts when the one before it ends; one video stops the other */
 [['nv','nl'],['sv','sl'],['pv','pl'],['dv','gl'],['hv','hl'],['tv','tl']].forEach(function(q){
  var v=document.getElementById(q[0]),B=[].slice.call(document.querySelectorAll('#'+q[1]+' button')); if(!v) return;
  function go(i){B.forEach(function(b,k){b.classList.toggle('on',k===i)}); v.src=B[i].getAttribute('data-v'); v.play().catch(function(){})}
